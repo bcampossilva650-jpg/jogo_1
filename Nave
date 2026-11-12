@@ -1,0 +1,314 @@
+import pygame
+import math
+import sys
+from random import choices, randint, uniform
+
+import os
+"para ler os arquivos na mesma pasta do código"
+pasta = os.path.dirname(os.path.abspath(__file__))
+def arquivo(nome):
+    return os.path.join(pasta, nome)
+
+### dimensionamento da tela e atualização ###
+LARGURA = 800
+ALTURA = 600
+FPS=60
+
+### carrega imagens e as redimensiona em cache ###
+_cache_imagens = {}
+def carregar_imagem(nome, tamanho):
+    chave = (nome, tamanho)
+    if chave not in _cache_imagens:
+        img = pygame.image.load(arquivo(nome)).convert_alpha()
+        img = pygame.transform.scale(img, tamanho)
+    return _cache_imagens[chave]
+
+### define as propriedades básicas dos disparos ###
+TIPOS_PROJETIL = { 
+    "normal":{"tamanho":(10,20), "dano":1, "vel_y":-15},
+    "forte":{},
+    "zigzag":{} 
+}
+### classe que representa um projétil disparado pelo jogador ou inimigo ###
+class Projetil:
+    def  __init__(self, x, y, tipo="Normal", vel_x=0):
+        cfg = TIPOS_PROJETIL[tipo]
+        self.tipo = tipo
+        self.dano = cfg["dano"]
+        self.vel_x = vel_x
+        self.vel_y = cfg["vel_y"]
+        self.imagem = carregar_imagem(
+            "tiro.gif", cfg["tamanho"]
+        )
+        self.rect = self.imagem.get_rect(center=(x, y))
+    def atualizar(self):
+        self.rect.x += self.vel_x
+        self.rect.y += self.vel_y
+    def fora_da_tela(self):
+        return (self.rect.bottom < 0 or self.rect.top > ALTURA
+                or self.rect.right < 0 or self.rect.left > LARGURA)
+    def desenhar(self, tela):
+        tela.blit(self.imagem, self.rect)
+
+### define as propriedades básicas dos inimigos ###
+TIPOS_INIMIGO = {
+    "pequeno":{"tamanho":(50,50), "vida":1, "vel_y":5},
+    "medio":{},
+    "grande":{},
+    "onda":{}
+}
+
+### classe que representa um inimigo do jogador ###
+class Inimigo:
+    def __init__(self,tipo):
+        cfg = TIPOS_INIMIGO[tipo]
+        self.tipo = tipo
+        tam = randint(*cfg["tamanho"])
+        self.imagem = carregar_imagem("asteroide.png", (tam, tam), cfg["cor"])
+        self.rect = self.imagem.get_rect()
+        self.rect.x = randint(0, LARGURA - tam)
+        self.rect.y = -tam
+        self.x_base = self.rect.x
+        self.vida = cfg["vida"]
+        self.vel = cfg["vel"]
+        self.pontos = cfg["pontos"]
+        self.movimento = cfg["movimento"]
+        self.cadencia = cfg["cadencia"]
+        self.recarga = cfg["cadencia"] or 0
+        self.fase = uniform(0, 6.28)
+        "esse valor é usado para o movimento em zigue-zague, com 6.28 sendo aproximadamente 2pi"
+
+    def atualizar(self, bonus_vel=0):
+        self.rect.y += self.vel + bonus_vel
+        if self.movimento == "onda":
+            self.fase += 0.1
+            x = self.x_base + 80 * math.sin(self.fase)
+            self.rect.x = max(0, min(LARGURA - self.rect.width, int(x)))
+        if self.cadencia:
+            self.recarga -= 1
+            if self.recarga <= 0 and self.rect.bottom > 0:
+                self.recarga = self.cadencia
+                return Projetil(self.rect.centerx, self.rect.bottom, "inimigo")
+        return None
+
+    def receber_dano(self, dano):
+            """Reduz a vida. Devolve True se o inimigo foi destruído."""
+            self.vida -= dano
+            return self.vida <= 0
+
+    def passou_da_tela(self):
+            return self.rect.top > ALTURA
+
+    def desenhar(self, tela):
+            tela.blit(self.imagem, self.rect)
+
+### define as propriedades básicas das armas do jogador ###
+ARMAS = {"simples":{"tiros":[(0, 0, "normal")], "cooldown":10},
+         "dupla":{},
+         "tripla":{}
+        }
+ARMA_POR_PONTOS = [(25, "triplo"), (10, "duplo"), (0, "simples")]
+
+
+### define as propriedades básicas das naves do jogador ###
+class Jogador:
+    def __init__(self):
+        self.imagem = carregar_imagem("nave.png", (50, 65))
+        self.rect = self.imagem.get_rect(topleft=(375, 500))
+        self.vel = 10
+        self.vida = 5
+        self.arma = "simples"
+        self.recarga = 0
+        self.invulneravel = 0
+
+    def atualizar(self, teclas, projeteis, som_tiro):
+        if teclas[pygame.K_RIGHT]:
+            self.rect.x += self.vel
+        if teclas[pygame.K_LEFT]:
+            self.rect.x -= self.vel
+        self.rect.clamp_ip(pygame.Rect(0, 0, LARGURA, ALTURA))
+
+        if self.recarga > 0:
+            self.recarga -= 1
+        if self.invulneravel > 0:
+            self.invulneravel -= 1
+
+        if teclas[pygame.K_SPACE] and self.recarga == 0:
+            self.atirar(projeteis)
+            som_tiro.play()
+
+    def atirar(self, projeteis):
+        cfg = ARMAS[self.arma]
+        for desloc_x, vel_x, tipo in cfg["tiros"]:
+            projeteis.append(
+                Projetil(self.rect.centerx + desloc_x, self.rect.top, tipo, vel_x)
+            )
+        self.recarga = cfg["cooldown"]
+
+    def atualizar_arma(self, pontos):
+        for minimo, arma in ARMA_POR_PONTOS:
+            if pontos >= minimo:
+                self.arma = arma
+                break
+
+    def receber_dano(self, dano=1):
+        if self.invulneravel > 0:
+            return
+        self.vida -= dano
+        self.invulneravel = FPS  # ~1 segundo de proteção
+
+    def desenhar(self, tela):
+        # pisca enquanto está invulnerável
+        if self.invulneravel > 0 and (self.invulneravel // 4) % 2 == 0:
+            return
+        tela.blit(self.imagem, self.rect)
+
+class Jogo:
+    def __init__(self):
+        pygame.init()
+        self.tela = pygame.display.set_mode((LARGURA, ALTURA))
+        pygame.display.set_caption("Super Space Alien Destroyer")
+        self.clock = pygame.time.Clock()
+
+        self.fundo = pygame.transform.scale(
+            pygame.image.load(arquivo("fundo.webp")).convert(), (LARGURA, ALTURA))
+        self.menu = pygame.transform.scale(
+            pygame.image.load(arquivo("menu.webp")).convert_alpha(), (LARGURA, ALTURA))
+
+        self.fonte_titulo = pygame.font.Font(arquivo("ARCADE_I.TTF"), 30)
+        self.fonte_menu = pygame.font.Font(arquivo("ARCADE_N.TTF"), 20)
+        self.fonte = pygame.font.SysFont("arial", 40, True, True)
+
+        pygame.mixer.music.load(arquivo("the_mountain-space-data-140450.mp3"))
+        pygame.mixer.music.set_volume(0.05)
+        pygame.mixer.music.play(-1)
+        self.som_tiro = pygame.mixer.Sound(arquivo("tiro.mp3"))
+
+        self.estado = "menu"
+        self.rodando = True
+        self.reiniciar()
+
+    def reiniciar(self):
+        self.jogador = Jogador()
+        self.inimigos = []
+        self.tiros_jogador = []
+        self.tiros_inimigos = []
+        self.pontos = 0
+        self.timer_spawn = 0
+
+    # --- lógica ---------------------------------------------------------
+    def escolher_tipo_inimigo(self):
+        tipos = [t for t, c in TIPOS_INIMIGO.items() if self.pontos >= c["pontos_min"]]
+        pesos = [TIPOS_INIMIGO[t]["peso"] for t in tipos]
+        return choices(tipos, weights=pesos)[0]
+
+    def spawnar_inimigos(self):
+        self.timer_spawn -= 1
+        if self.timer_spawn <= 0:
+            self.inimigos.append(Inimigo(self.escolher_tipo_inimigo()))
+            # quanto mais pontos, mais rápido surgem inimigos
+            self.timer_spawn = max(20, 70 - self.pontos)
+
+    def atualizar(self):
+        teclas = pygame.key.get_pressed()
+        self.jogador.atualizar_arma(self.pontos)
+        self.jogador.atualizar(teclas, self.tiros_jogador, self.som_tiro)
+        self.spawnar_inimigos()
+
+        bonus_vel = min(6, self.pontos // 10)
+
+        # tiros do jogador
+        for tiro in self.tiros_jogador[:]:
+            tiro.atualizar()
+            if tiro.fora_da_tela():
+                self.tiros_jogador.remove(tiro)
+
+        # inimigos
+        for inimigo in self.inimigos[:]:
+            novo_tiro = inimigo.atualizar(bonus_vel)
+            if novo_tiro:
+                self.tiros_inimigos.append(novo_tiro)
+
+            if inimigo.rect.colliderect(self.jogador.rect):
+                self.inimigos.remove(inimigo)
+                self.jogador.receber_dano()
+                continue
+
+            for tiro in self.tiros_jogador[:]:
+                if tiro.rect.colliderect(inimigo.rect):
+                    self.tiros_jogador.remove(tiro)
+                    if inimigo.receber_dano(tiro.dano):
+                        self.pontos += inimigo.pontos
+                        self.inimigos.remove(inimigo)
+                        break
+
+        # tiros dos inimigos
+        for tiro in self.tiros_inimigos[:]:
+            tiro.atualizar()
+            if tiro.fora_da_tela():
+                self.tiros_inimigos.remove(tiro)
+            elif tiro.rect.colliderect(self.jogador.rect):
+                self.tiros_inimigos.remove(tiro)
+                self.jogador.receber_dano(tiro.dano)
+
+        if self.jogador.vida <= 0:
+            self.estado = "fim"
+
+    # --- desenho --------------------------------------------------------
+    def desenhar_menu(self):
+        self.tela.blit(self.menu, (0, 0))
+        titulo = self.fonte_titulo.render("Super Space Alien Destroyer", True, (255, 255, 255))
+        texto = self.fonte_menu.render("Pressione ENTER para jogar", True, (255, 255, 0))
+        self.tela.blit(titulo, titulo.get_rect(center=(LARGURA // 2, 220)))
+        self.tela.blit(texto, texto.get_rect(center=(LARGURA // 2, 320)))
+
+    def desenhar_jogo(self):
+        self.tela.blit(self.fundo, (0, 0))
+        for tiro in self.tiros_jogador + self.tiros_inimigos:
+            tiro.desenhar(self.tela)
+        for inimigo in self.inimigos:
+            inimigo.desenhar(self.tela)
+        self.jogador.desenhar(self.tela)
+
+        vida = self.fonte.render(f"vida: {max(0, self.jogador.vida)}", True, (255, 0, 0))
+        pontos = self.fonte.render(f"pontos: {self.pontos}", True, (255, 255, 255))
+        self.tela.blit(vida, (650, 0))
+        self.tela.blit(pontos, (0, 0))
+
+    def desenhar_fim(self):
+        self.tela.fill((0, 0, 0))
+        msg = self.fonte.render(f"Game Over! sua pontuação foi {self.pontos}", True, (255, 255, 0))
+        dica = self.fonte_menu.render("ENTER para jogar de novo", True, (255, 255, 255))
+        self.tela.blit(msg, msg.get_rect(center=(LARGURA // 2, 280)))
+        self.tela.blit(dica, dica.get_rect(center=(LARGURA // 2, 360)))
+
+    # --- loop principal -------------------------------------------------
+    def executar(self):
+        while self.rodando:
+            for evento in pygame.event.get():
+                if evento.type == pygame.QUIT:
+                    self.rodando = False
+                elif evento.type == pygame.KEYDOWN and evento.key == pygame.K_RETURN:
+                    if self.estado == "menu":
+                        self.estado = "jogo"
+                    elif self.estado == "fim":
+                        self.reiniciar()
+                        self.estado = "jogo"
+
+            if self.estado == "menu":
+                self.desenhar_menu()
+            elif self.estado == "jogo":
+                self.atualizar()
+                self.desenhar_jogo()
+            else:
+                self.desenhar_fim()
+
+            pygame.display.update()
+            self.clock.tick(FPS)
+
+        pygame.quit()
+        sys.exit()
+
+
+if __name__ == "__main__":
+    Jogo().executar()
