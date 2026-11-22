@@ -88,7 +88,7 @@ TIPOS_INIMIGO = {
         "vida": 2,
         "vel": 4,
         "pontos": 4,
-        "movimento": "onda"
+        "movimento": "onda",
         "cadencia": 0,
         "pontos_min": 15,
         "peso": 15,
