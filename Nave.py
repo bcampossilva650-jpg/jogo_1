@@ -62,6 +62,7 @@ TIPOS_INIMIGO = {
         "cadencia": 0,
         "pontos_min": 0,
         "peso": 60,
+        "cor": (220,220,220),
     },
     "medio":{
         "tamanho": (50,70),
@@ -72,6 +73,7 @@ TIPOS_INIMIGO = {
         "cadencia": 0,
         "pontos_min": 10,
         "peso": 25,
+        "cor": (255,200,80),
     },
     "grande":{
         "tamanho": (75,95),
@@ -82,6 +84,7 @@ TIPOS_INIMIGO = {
         "cadencia": 0,
         "pontos_min": 25,
         "peso": 10,
+        "cor": (255,110,110),
     },
     "onda":{
         "tamanho": (45,60),
@@ -92,6 +95,7 @@ TIPOS_INIMIGO = {
         "cadencia": 0,
         "pontos_min": 15,
         "peso": 15,
+        "cor": (120,200,255),
     }
 }
 
