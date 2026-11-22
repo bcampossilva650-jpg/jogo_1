@@ -149,10 +149,20 @@ class Inimigo:
             tela.blit(self.imagem, self.rect)
 
 ### define as propriedades básicas das armas do jogador ###
-ARMAS = {"simples":{"tiros":[(0, 0, "normal")], "cooldown":10},
-         "dupla":{},
-         "tripla":{}
-        }
+ARMAS = {
+    "simples":{
+        "tiros":[(0, 0, "normal")],
+        "cooldown":10,
+    },
+    "duplo":{
+        "tiros": [(-12, 0, "normal"), (12, 0, "normal")],
+        "cooldown": 10,
+    },
+    "triplo":{
+        "tiros": [(-15, -1, "normal"), (0, 0, "normal"), (15, 1, "normal")],
+        "cooldown": 10,
+    },
+    }
 ARMA_POR_PONTOS = [(25, "triplo"), (10, "duplo"), (0, "simples")]
 
 
