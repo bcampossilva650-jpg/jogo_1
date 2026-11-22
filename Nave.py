@@ -70,7 +70,7 @@ TIPOS_INIMIGO = {
         "pontos": 3,
         "movimento": "reto",
         "cadencia": 0,
-        "ponto_min": 10,
+        "pontos_min": 10,
         "peso": 25,
     },
     "grande":{
