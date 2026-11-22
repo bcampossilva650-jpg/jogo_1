@@ -16,11 +16,16 @@ FPS=60
 
 ### carrega imagens e as redimensiona em cache ###
 _cache_imagens = {}
-def carregar_imagem(nome, tamanho):
-    chave = (nome, tamanho)
+def carregar_imagem(nome, tamanho, cor = None):
+    chave = (nome, tamanho, cor)
     if chave not in _cache_imagens:
         img = pygame.image.load(arquivo(nome)).convert_alpha()
         img = pygame.transform.scale(img, tamanho)
+        if cor is not None:
+            img = img.copy()
+            overlay = pygame.Surface(tamanho, pygame.SRCALPHA)
+            overlay.fill((*cor[:3], 255))
+            img.blit(overlay, (0,0), special_flags=pygame.BLEND_RGBA_MULT)
         _cache_imagens[chave] = img
     return _cache_imagens[chave]
 
