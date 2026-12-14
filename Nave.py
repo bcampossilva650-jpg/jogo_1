@@ -165,7 +165,30 @@ ARMAS = {
     }
 ARMA_POR_PONTOS = [(25, "triplo"), (10, "duplo"), (0, "simples")]
 
-
+### dicionário de modelos de nave
+TIPOS_NAVE = {
+    "padrao": {
+        "nome": "Caça Padrão",
+        "tamanho": (50,65),
+        "vel": 10,
+        "vida": 5,
+        "cor": None,
+    },
+    "rapida": {
+        "nome": "Jato",
+        "tamanho": (45,60),
+        "vel": 14,
+        "vida": 3,
+        "cor": (120, 220, 255),
+    },
+    "blindada": {
+        "nome": "Sentinela",
+        "tamanho": (60,75),
+        "vel": 7,
+        "vida": 8,
+        "cor": (255, 190, 90)
+    },
+}
 ### define as propriedades básicas das naves do jogador ###
 class Jogador:
     def __init__(self):
