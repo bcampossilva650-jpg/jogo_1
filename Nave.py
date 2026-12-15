@@ -175,7 +175,7 @@ TIPO_NAVE = {
         "cor": None,
     },
     "rapida": {
-        "nome": "Jato"
+        "nome": "Jato",
         "tamanho": (45,60),
         "vel": 14,
         "vida": 3,
