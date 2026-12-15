@@ -192,7 +192,7 @@ TIPO_NAVE = {
 ### define as propriedades básicas das naves do jogador ###
 class Jogador:
     def __init__(self, tipo="padrao"):
-        cfg = TIPOS_NAVE[tipo]
+        cfg = TIPO_NAVE[tipo]
         self.tipo_nave = tipo
         self.imagem = carregar_imagem("nave.png", (50, 65))
         self.rect = self.imagem.get_rect(topleft=(375, 500))
@@ -259,12 +259,6 @@ class Jogo:
         self.fonte_titulo = pygame.font.Font(arquivo("ARCADE_I.TTF"), 30)
         self.fonte_menu = pygame.font.Font(arquivo("ARCADE_N.TTF"), 20)
         self.fonte = pygame.font.SysFont("arial", 40, True, True)
-
-        escolha = self.fonte_menu.render(
-            f"[1] Padrão [2] Rápida [3] Blindada | {TIPO_NAVE[self.tipo_nave_escolhida]['nome']}",
-            True,
-            (180,255,180),
-        )
 
         pygame.mixer.music.load(arquivo("the_mountain-space-data-140450.mp3"))
         pygame.mixer.music.set_volume(0.05)
@@ -349,6 +343,12 @@ class Jogo:
         self.tela.blit(self.menu, (0, 0))
         titulo = self.fonte_titulo.render("Super Space Alien Destroyer", True, (255, 255, 255))
         texto = self.fonte_menu.render("Pressione ENTER para jogar", True, (255, 255, 0))
+        nome_nave = TIPO_NAVE[self.tipo_nave_escolhida]["nome"]
+        escolha = self.fonte_menu.render(
+            f"[1] Padrão [2] Rápida [3] Blindada | {TIPO_NAVE[self.tipo_nave_escolhida]['nome']}",
+            True,
+            (180,255,180),
+        )
         self.tela.blit(titulo, titulo.get_rect(center=(LARGURA // 2, 220)))
         self.tela.blit(texto, texto.get_rect(center=(LARGURA // 2, 320)))
 
@@ -390,9 +390,9 @@ class Jogo:
             elif evento.key == pygame.K_1:
                 self.tipo_nave_escolhida = "padrao"
             elif evento.key == pygame.K_2:
-                self.tipo_nave_escolhida == "rapida"
+                self.tipo_nave_escolhida = "rapida"
             elif evento.key == pygame.K_3:
-                self.tipo_nave_escolhida == "blindada"
+                self.tipo_nave_escolhida = "blindada"
             elif self.estado == "jogo":
                 self.atualizar()
                 self.desenhar_jogo()
