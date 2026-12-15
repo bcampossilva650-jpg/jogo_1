@@ -168,21 +168,21 @@ ARMA_POR_PONTOS = [(25, "triplo"), (10, "duplo"), (0, "simples")]
 ### dicionário para modelo de naves ###
 TIPO_NAVE = {
     "padrao": {
-        "nome": "Caça",
+        "nome": "Fighter",
         "tamanho": (50, 65),
         "vel": 10,
         "vida": 5,
         "cor": None,
     },
     "rapida": {
-        "nome": "Jato",
+        "nome": "Jet",
         "tamanho": (45,60),
         "vel": 14,
         "vida": 3,
         "cor": (120,220,255),
     },
     "blindada": {
-        "nome": "Sentinela",
+        "nome": "Sentry",
         "tamanho": (60,75),
         "vel": 7,
         "vida": 8,
@@ -342,7 +342,7 @@ class Jogo:
         titulo = self.fonte_titulo.render("Super Space Alien Destroyer", True, (255, 255, 255))
         texto = self.fonte_menu.render("Pressione ENTER para jogar", True, (255, 255, 0))
         nome_nave = TIPO_NAVE[self.tipo_nave_escolhida]["nome"]
-        opcoes = self.fonte_menu.render("[1] Padrão [2] Rápida [3] Blindada", True, (180, 255, 180))
+        opcoes = self.fonte_menu.render("[1] Padrao [2] Rapida [3] Blindada", True, (180, 255, 180))
         selecionada = self.fonte_menu.render(f"Nave: {nome_nave}", True, (180, 255, 180))
         
         self.tela.blit(titulo, titulo.get_rect(center=(LARGURA // 2, 220)))
