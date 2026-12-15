@@ -261,7 +261,7 @@ class Jogo:
         self.fonte = pygame.font.SysFont("arial", 40, True, True)
 
         escolha = self.fonte_menu.render(
-            f"[1] Padrão [2] Rápida [3] Blindada | {TIPOS_NAVE[self.tipo_nave_escolhida]['nome']}",
+            f"[1] Padrão [2] Rápida [3] Blindada | {TIPO_NAVE[self.tipo_nave_escolhida]['nome']}",
             True,
             (180,255,180),
         )
