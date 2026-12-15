@@ -260,6 +260,12 @@ class Jogo:
         self.fonte_menu = pygame.font.Font(arquivo("ARCADE_N.TTF"), 20)
         self.fonte = pygame.font.SysFont("arial", 40, True, True)
 
+        escolha = self.fonte_menu.render(
+            f"[1] Padrão [2] Rápida [3] Blindada | {TIPOS_NAVE[self.tipo_nave_escolhida]['nome']}",
+            True,
+            (180,255,180),
+        )
+
         pygame.mixer.music.load(arquivo("the_mountain-space-data-140450.mp3"))
         pygame.mixer.music.set_volume(0.05)
         pygame.mixer.music.play(-1)
