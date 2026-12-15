@@ -194,10 +194,10 @@ class Jogador:
     def __init__(self, tipo="padrao"):
         cfg = TIPO_NAVE[tipo]
         self.tipo_nave = tipo
-        self.imagem = carregar_imagem("nave.png", (50, 65))
+        self.imagem = carregar_imagem("nave.png", cfg["tamanho"], cfg["cor"])
         self.rect = self.imagem.get_rect(topleft=(375, 500))
-        self.vel = 10
-        self.vida = 5
+        self.vel = cfg.["vel"]
+        self.vida = cfg.["vida"]
         self.arma = "simples"
         self.recarga = 0
         self.invulneravel = 0
@@ -267,12 +267,10 @@ class Jogo:
 
         self.estado = "menu"
         self.rodando = True
+        self.tipo_nave_escolhida = "padrao"
         self.reiniciar()
 
-        self.tipo_nave_escolhida = "padrao"
-
     def reiniciar(self):
-        self.jogador = Jogador()
         self.inimigos = []
         self.tiros_jogador = []
         self.tiros_inimigos = []
@@ -351,6 +349,7 @@ class Jogo:
         )
         self.tela.blit(titulo, titulo.get_rect(center=(LARGURA // 2, 220)))
         self.tela.blit(texto, texto.get_rect(center=(LARGURA // 2, 320)))
+        self.tela.blit(escolha, escolha.get_react(center=(LARGURA // 2, 380)))
 
     def desenhar_jogo(self):
         self.tela.blit(self.fundo, (0, 0))
@@ -384,15 +383,16 @@ class Jogo:
                     elif self.estado == "fim":
                         self.reiniciar()
                         self.estado = "jogo"
+                elif self.estado == "menu":
+                    if evento.key == pygame.K_1:
+                        self.tipo_nave_escolhida = "padrao"
+                    elif evento.key == pygame.K_2:
+                        self.tipo_nave_escolhida = "rapida"
+                    elif evento.key == pygame.K_3:
+                        self.tipo_nave_escolhida = "blindada"
 
             if self.estado == "menu":
                 self.desenhar_menu()
-            elif evento.key == pygame.K_1:
-                self.tipo_nave_escolhida = "padrao"
-            elif evento.key == pygame.K_2:
-                self.tipo_nave_escolhida = "rapida"
-            elif evento.key == pygame.K_3:
-                self.tipo_nave_escolhida = "blindada"
             elif self.estado == "jogo":
                 self.atualizar()
                 self.desenhar_jogo()
