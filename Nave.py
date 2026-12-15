@@ -191,7 +191,9 @@ TIPO_NAVE = {
 }
 ### define as propriedades básicas das naves do jogador ###
 class Jogador:
-    def __init__(self):
+    def __init__(self, tipo="padrao"):
+        cfg = TIPOS_NAVE[tipo]
+        self.tipo_nave = tipo
         self.imagem = carregar_imagem("nave.png", (50, 65))
         self.rect = self.imagem.get_rect(topleft=(375, 500))
         self.vel = 10
