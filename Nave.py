@@ -269,6 +269,8 @@ class Jogo:
         self.rodando = True
         self.reiniciar()
 
+        self.tipo_nave_escolhida = "padrao"
+
     def reiniciar(self):
         self.jogador = Jogador()
         self.inimigos = []
@@ -276,6 +278,7 @@ class Jogo:
         self.tiros_inimigos = []
         self.pontos = 0
         self.timer_spawn = 0
+        self.jogador = Jogador(self.tipo_nave_escolhida)
 
     # --- lógica ---------------------------------------------------------
     def escolher_tipo_inimigo(self):
@@ -378,6 +381,12 @@ class Jogo:
 
             if self.estado == "menu":
                 self.desenhar_menu()
+            elif evento.key == pygame.K_1:
+                self.tipo_nave_escolhida = "padrao"
+            elif evento.key == pygame.K_2:
+                self.tipo_nave_escolhida == "rapida"
+            elif evento.key == pygame.K_3:
+                self.tipo_nave_escolhida == "blindada"
             elif self.estado == "jogo":
                 self.atualizar()
                 self.desenhar_jogo()
