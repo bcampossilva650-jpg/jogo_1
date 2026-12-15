@@ -342,14 +342,13 @@ class Jogo:
         titulo = self.fonte_titulo.render("Super Space Alien Destroyer", True, (255, 255, 255))
         texto = self.fonte_menu.render("Pressione ENTER para jogar", True, (255, 255, 0))
         nome_nave = TIPO_NAVE[self.tipo_nave_escolhida]["nome"]
-        escolha = self.fonte_menu.render(
-            f"[1] Padrão [2] Rápida [3] Blindada | {TIPO_NAVE[self.tipo_nave_escolhida]['nome']}",
-            True,
-            (180,255,180),
-        )
+        opcoes = self.fonte_menu.render("[1] Padrão [2] Rápida [3] Blindada", True, (180, 255, 180))
+        selecionada = self.fonte_menu.render(f"Nave: {nome_nave}", True, (180, 255, 180))
+        
         self.tela.blit(titulo, titulo.get_rect(center=(LARGURA // 2, 220)))
         self.tela.blit(texto, texto.get_rect(center=(LARGURA // 2, 320)))
-        self.tela.blit(escolha, escolha.get_rect(center=(LARGURA // 2, 380)))
+        self.tela.blit(opcoes, opcoes.get_rect(center=(LARGURA // 2, 360)))
+        self.tela.blit(selecionada, selecionada.get_rect(center=(LARGURA // 2, 405)))
 
     def desenhar_jogo(self):
         self.tela.blit(self.fundo, (0, 0))
