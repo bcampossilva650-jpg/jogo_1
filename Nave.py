@@ -367,8 +367,10 @@ class Jogo:
         self.tela.fill((0, 0, 0))
         msg = self.fonte.render(f"Game Over! sua pontuação foi {self.pontos}", True, (255, 255, 0))
         dica = self.fonte_menu.render("ENTER para jogar de novo", True, (255, 255, 255))
+        self.fonte_menu.render("ESC para voltar ao menu", True, (180,255,180))
         self.tela.blit(msg, msg.get_rect(center=(LARGURA // 2, 280)))
         self.tela.blit(dica, dica.get_rect(center=(LARGURA // 2, 360)))
+        self.tela.blit(voltar, voltar.get_rect(center=(LARGURA // 2, 390)))
 
     # --- loop principal -------------------------------------------------
     def executar(self):
