@@ -185,7 +185,7 @@ TIPO_NAVE = {
         "nome": "Sentinela",
         "tamanho": (60,75),
         "vel": 7,
-        "vida": 8
+        "vida": 8,
         "cor": (255,190,90),
     },
 }
