@@ -386,6 +386,9 @@ class Jogo:
                         elif self.estado == "fim":
                             self.reiniciar()
                             self.estado = "jogo"
+                    elif evento.key == pygame.K_ESCACE and self.estado == "fim":
+                        self.reiniciar()
+                        self.estado = jogo
                     elif self.estado == "menu":
                         if evento.key == pygame.K_1:
                             self.tipo_nave_escolhida = "padrao"
