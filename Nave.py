@@ -359,11 +359,18 @@ class Jogo:
         opcoes = self.fonte_menu.render("[1] Padrao [2] Rapida [3] Blindada", True, (180, 255, 180))
         selecionada = self.fonte_menu.render(f"Nave: {nome_nave}", True, (180, 255, 180))
 
+## adicionando opções de paisagens no menu ##
         nome_paisagem = PAISAGENS[self.paisagem_escolhida]["nome"]
         texto_paisagem = self.fonte_menu.render(
             f"[B] Fundo: {nome_paisagem}", True, (180, 220, 255)
         )
         self.tela.blit(texto_paisagem, texto_paisagem.get_rect(center=(LARGURA // 2, 450)))
+
+## adicionando dica de como jogar no menu ##
+        como_jogar = self.fonte_menu.render(
+            "[H] Como jogar", True, (255, 220, 120)
+        )
+        self.tela.blit(como_jogar, como_jogar.get_rect(center=(LARGURA // 2, 490)))
         
         self.tela.blit(titulo, titulo.get_rect(center=(LARGURA // 2, 220)))
         self.tela.blit(texto, texto.get_rect(center=(LARGURA // 2, 320)))
