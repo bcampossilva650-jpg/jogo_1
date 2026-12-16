@@ -434,7 +434,10 @@ class Jogo:
                 if evento.type == pygame.QUIT:
                     self.rodando = False
                 elif evento.type == pygame.KEYDOWN:
-                    if evento.key == pygame.K_RETURN:
+                    if self.estado == "como_jogar":
+                        if evento.key in (pygame.K_ESCAPE, pygame.K_RETURN):
+                            self.estado == "menu"
+                    elif evento.key == pygame.K_RETURN:
                         if self.estado == "menu":
                             self.reiniciar()
                             self.estado = "jogo"
@@ -455,6 +458,8 @@ class Jogo:
                             chaves = list(PAISAGENS.keys())
                             atual = chaves.index(self.paisagem_escolhida)
                             self.paisagem_escolhida = chaves[(atual + 1) % len(chaves)]
+                        elif evento.key == pygame.K_h:
+                            self.estado = "como_jogar"
 
             if self.estado == "menu":
                 self.desenhar_menu()
