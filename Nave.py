@@ -356,6 +356,12 @@ class Jogo:
         nome_nave = TIPO_NAVE[self.tipo_nave_escolhida]["nome"]
         opcoes = self.fonte_menu.render("[1] Padrao [2] Rapida [3] Blindada", True, (180, 255, 180))
         selecionada = self.fonte_menu.render(f"Nave: {nome_nave}", True, (180, 255, 180))
+
+        nome_paisagem = PAISAGENS[self.paisagem_escolhida]["nome"]
+        texto_paisagem = self.fonte_menu.render(
+            f"[B] Fundo: {nome_paisagem}", True, (180, 220, 255)
+        )
+        self.tela.blit(texto_paisagem, texto_paisagem.get_rect(center=(LARGURA // 2, 450)))
         
         self.tela.blit(titulo, titulo.get_rect(center=(LARGURA // 2, 220)))
         self.tela.blit(texto, texto.get_rect(center=(LARGURA // 2, 320)))
@@ -363,7 +369,7 @@ class Jogo:
         self.tela.blit(selecionada, selecionada.get_rect(center=(LARGURA // 2, 405)))
 
     def desenhar_jogo(self):
-        self.tela.blit(self.fundo, (0, 0))
+        self.tela.blit(self.fundos[self.paisagem_escolhida], (0,0))
         for tiro in self.tiros_jogador + self.tiros_inimigos:
             tiro.desenhar(self.tela)
         for inimigo in self.inimigos:
@@ -408,6 +414,10 @@ class Jogo:
                             self.tipo_nave_escolhida = "rapida"
                         elif evento.key == pygame.K_3:
                             self.tipo_nave_escolhida = "blindada"
+                        elif evento.key == pygame.K_b:
+                            chaves = list(PAISAGENS.keys())
+                            atual = chaves.index(self.paisagem_escolhida)
+                            self.paisagem_escolhida = chaves[(atual + 1) % len(chaves)]
 
             if self.estado == "menu":
                 self.desenhar_menu()
