@@ -377,6 +377,34 @@ class Jogo:
         self.tela.blit(opcoes, opcoes.get_rect(center=(LARGURA // 2, 360)))
         self.tela.blit(selecionada, selecionada.get_rect(center=(LARGURA // 2, 405)))
 
+    ## método para instruções de jogo ##
+    def desenhar_como_jogar(self):
+        self.tela.blit(self.menu, (0,0))
+        painel = pygame.Surface((LARGURA - 80, ALTURA - 100), pygame.SRCALPHA)
+        painel.fill((0,0,0,200))
+        self.tela.blit(painel, (40,50))
+
+        titulo = self.fonte_titulo.render("COMO JOGAR", True, (255, 255, 0))
+        linhas = [
+            ("SETAS ESQ / DIR : Mover nave", (255, 255, 255)),
+            ("ESPACO : Atirar", (255, 255, 255)),
+            ("1,2,3 : Escolher Nave", (180, 255, 180))
+            ("B : Trocar fundo", (180, 220, 255))
+            ("ENTER : Iniciar jogo", (255, 255, 0)),
+            ("ESC no fim : Voltar ao menu", (255, 180, 180)),
+        ]
+        rodape = self.fonte_menu.render("ESC ou ENTER para voltar", True, (180, 255, 180))
+
+        self.tela.blit(título, título.get_rect(center=(LARGURA // 2, 105)))
+
+        y_atual = 180
+        for texto_linha, cor in linhas:
+            surf = self.fonte_menu.render(texto_linha, True, cor)
+            self.tela.blit(surf, surf.get_rect(center=(LARGURA // 2, y_atual)))
+            y_atual += 45
+
+        self.tela.blit(rodape, rodape.get_rect(center=(LARGURA // 2, 505)))
+
     def desenhar_jogo(self):
         self.tela.blit(self.fundos[self.paisagem_escolhida], (0,0))
         for tiro in self.tiros_jogador + self.tiros_inimigos:
