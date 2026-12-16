@@ -395,7 +395,7 @@ class Jogo:
         ]
         rodape = self.fonte_menu.render("ESC ou ENTER para voltar", True, (180, 255, 180))
 
-        self.tela.blit(título, título.get_rect(center=(LARGURA // 2, 105)))
+        self.tela.blit(titulo, titulo.get_rect(center=(LARGURA // 2, 105)))
 
         y_atual = 180
         for texto_linha, cor in linhas:
