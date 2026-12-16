@@ -39,4 +39,18 @@ python Nave.py
 * **`ENTER`** *(no Game Over)*: Jogar novamente.
 * **`ESC`** *(no Game Over ou em Como Jogar)*: Voltar ao menu.
 
+## Organização do Código
+
+* **`Jogo`**: Gerencia a janela, o loop principal, os estados do jogo (`menu`, `como_jogar`, `jogo` e `fim`), a pontuação, o surgimento progressivo dos inimigos e os recursos visuais e sonoros.
+* **`Jogador`**: Controla o movimento horizontal, os limites da tela, os disparos, a invulnerabilidade temporária ao sofrer dano e a evolução de armas conforme a pontuação.
+* **`Inimigo`**: Define os inimigos com diferentes tamanhos, vidas, velocidades, pontuações e padrões de movimento (`reto` ou `onda`).
+* **`Projetil`**: Representa os disparos, cuidando do deslocamento, do dano e da remoção quando saem da tela.
+* **Dicionários (`TIPO_NAVE`, `TIPOS_INIMIGO`, `ARMAS`, `TIPOS_PROJETIL`, `PAISAGENS`)**: Centralizam as configurações do jogo para facilitar adicionar novas opções sem alterar a lógica principal.
+
+## O Que Deu Certo e Aprendizados
+
+* Separar classes e dicionários deixou simples incluir novas naves, fundos e a tela de instruções, além do cache de imagens evitar recarregamentos repetidos.
+* Durante o desenvolvimento, ajustamos detalhes de sintaxe, compatibilidade de caracteres nas fontes arcade e a transição entre as telas.
+
+
 
