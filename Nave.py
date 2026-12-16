@@ -258,8 +258,12 @@ class Jogo:
         pygame.display.set_caption("Super Space Alien Destroyer")
         self.clock = pygame.time.Clock()
 
-        self.fundo = pygame.transform.scale(
-            pygame.image.load(arquivo("fundo.webp")).convert(), (LARGURA, ALTURA))
+        self.fundos = {
+            chave: pygame.transform.scale(
+                pygame.image.load(arquivo(info["arquivo"])).convert(),
+            )
+            for chave, info in PAISAGENS.items()
+        }
         self.menu = pygame.transform.scale(
             pygame.image.load(arquivo("menu.webp")).convert_alpha(), (LARGURA, ALTURA))
 
@@ -275,6 +279,7 @@ class Jogo:
         self.estado = "menu"
         self.rodando = True
         self.tipo_nave_escolhida = "padrao"
+        self.paisagem_escolhida = "padrao"
         self.reiniciar()
 
     def reiniciar(self):
