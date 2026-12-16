@@ -16,3 +16,27 @@ Abra o terminal na pasta do projeto (`jogo_1`) e execute:
 ```bash
 pip install pygame
 
+```
+
+### 3. Executando o jogo
+Com os arquivos de imagem, som e fonte na mesma pasta do `Nave.py`, abra o terminal na pasta do projeto e execute:
+
+```
+python Nave.py
+```
+
+## Controles
+
+### No Menu Inicial
+* **`1` / `2` / `3`**: Escolhe a nave (**Fighter**, **Jet** ou **Sentry**).
+* **`B`**: Troca o fundo (**Padrao**, **Azul**, **Cinza**, **Verde** ou **Pinkverse**).
+* **`H`**: Abre a tela **Como Jogar**.
+* **`ENTER`**: Inicia a partida.
+
+### Durante a Partida e Fim de Jogo
+* **`Seta Esquerda` / `Seta Direita`**: Move a nave.
+* **`Espaço`**: Atirar.
+* **`ENTER`** *(no Game Over)*: Jogar novamente.
+* **`ESC`** *(no Game Over ou em Como Jogar)*: Voltar ao menu.
+
+
