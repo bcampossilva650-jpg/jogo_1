@@ -195,6 +195,7 @@ PAISAGENS = {
     "azul": {"nome": "Azul", "arquivo": "fundo_azul.jpg"},
     "cinza": {"nome": "Cinza", "arquivo": "fundo_cinza.jpg"},
     "verde": {"nome": "Verde", "arquivo": "fundo_verde.jpg"},
+    "pinkverse": {"nome": "Pinkverse", "arquivo": "fundo_pinkverse.jpg"},
 }
 ### define as propriedades básicas das naves do jogador ###
 class Jogador:
