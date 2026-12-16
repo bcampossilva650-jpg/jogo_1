@@ -261,6 +261,7 @@ class Jogo:
         self.fundos = {
             chave: pygame.transform.scale(
                 pygame.image.load(arquivo(info["arquivo"])).convert(),
+                (LARGURA, ALTURA),
             )
             for chave, info in PAISAGENS.items()
         }
