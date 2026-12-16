@@ -463,6 +463,8 @@ class Jogo:
 
             if self.estado == "menu":
                 self.desenhar_menu()
+            elif self.estado == "como_jogar":
+                self.desenhar_como_jogar()
             elif self.estado == "jogo":
                 self.atualizar()
                 self.desenhar_jogo()
