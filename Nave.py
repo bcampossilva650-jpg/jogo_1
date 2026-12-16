@@ -388,8 +388,8 @@ class Jogo:
         linhas = [
             ("SETAS ESQ / DIR : Mover nave", (255, 255, 255)),
             ("ESPACO : Atirar", (255, 255, 255)),
-            ("1,2,3 : Escolher Nave", (180, 255, 180))
-            ("B : Trocar fundo", (180, 220, 255))
+            ("1,2,3 : Escolher Nave", (180, 255, 180)),
+            ("B : Trocar fundo", (180, 220, 255)),
             ("ENTER : Iniciar jogo", (255, 255, 0)),
             ("ESC no fim : Voltar ao menu", (255, 180, 180)),
         ]
@@ -436,7 +436,7 @@ class Jogo:
                 elif evento.type == pygame.KEYDOWN:
                     if self.estado == "como_jogar":
                         if evento.key in (pygame.K_ESCAPE, pygame.K_RETURN):
-                            self.estado == "menu"
+                            self.estado = "menu"
                     elif evento.key == pygame.K_RETURN:
                         if self.estado == "menu":
                             self.reiniciar()
